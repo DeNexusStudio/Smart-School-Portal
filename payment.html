@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay School Fees - Smart School Fee Payment Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">International College Academy Smart School Fees</div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="payment.html" class="nav-link active">Pay Fees</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="payment-page">
+        <div class="payment-container">
+            <h1 class="page-title">School Fee Payment</h1>
+
+            <!-- Payment Form -->
+            <form id="paymentForm" class="payment-form">
+                <!-- Student Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Student Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="studentName">Student Full Name *</label>
+                        <input type="text" id="studentName" name="studentName" required placeholder="Enter student's full name">
+                        <span class="error-message" id="studentNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentEmail">Parent Email *</label>
+                        <input type="email" id="parentEmail" name="parentEmail" required placeholder="Enter parent's email">
+                        <span class="error-message" id="parentEmailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentPhone">Parent Phone *</label>
+                        <input type="tel" id="parentPhone" name="parentPhone" required placeholder="Enter parent's phone number">
+                        <span class="error-message" id="parentPhoneError"></span>
+                    </div>
+                </div>
+
+                <!-- Fee Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Fee Details</h2>
+
+                    <div class="form-group">
+                        <label for="level">Student Level *</label>
+                        <select id="level" name="level" required onchange="calculateTotal()">
+                            <option value="">-- Select Level --</option>
+                             <option value="100000">Pre-Kg 1 - ₦100,000</option>
+                            <option value="120000">Nur 1 - ₦120,000</option>
+                            <option value="150000">Nur 2 - ₦150,000</option>
+                            <option value="100000">Nur 3 - ₦100,000</option>
+                            <option value="120000">Grade 1 - ₦120,000</option>
+                            <option value="150000">Grade 2 - ₦150,000</option>
+                             <option value="100000">Grade 3 - ₦100,000</option>
+                            <option value="120000">Grade 4 - ₦120,000</option>
+                            <option value="150000">Grade 5 - ₦150,000</option>
+                             <option value="100000">Jss 1 - ₦100,000</option>
+                            <option value="120000">Jss 2 - ₦120,000</option>
+                            <option value="150000">Jss 3 - ₦150,000</option>
+                             <option value="100000">SS 1 - ₦100,000</option>
+                            <option value="120000">SS 2 - ₦120,000</option>
+                            <option value="150000">SS 3 - ₦150,000</option>
+                        </select>
+                        <span class="error-message" id="levelError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bus Option *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="busNo" name="busOption" value="0" checked onchange="calculateTotal()">
+                                <label for="busNo">No Bus - ₦0</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="busSingle" name="busOption" value="30000" onchange="calculateTotal()">
+                                <label for="busSingle">Single Route - ₦30,000</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="busFull" name="busOption" value="50000" onchange="calculateTotal()">
+                                <label for="busFull">Full Route - ₦50,000</label>
+                            </div>
+                        </div>
+                        <span class="error-message" id="busOptionError"></span>
+                    </div>
+                </div>
+
+                <!-- Payment Option Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Payment Option</h2>
+
+                    <div class="form-group">
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="fullPayment" name="paymentOption" value="full" checked onchange="calculateTotal()">
+                                <label for="fullPayment">Full Payment</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="partPayment" name="paymentOption" value="part" onchange="calculateTotal()">
+                                <label for="partPayment">Part Payment (50% Now, 50% Later)</label>
+                            </div>
+                        </div>
+                        <span class="error-message" id="paymentOptionError"></span>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-section">
+                    <div class="summary-item">
+                        <span>Total Fee:</span>
+                        <span id="totalFee" class="summary-value">₦0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Amount to Pay:</span>
+                        <span id="amountToPay" class="summary-value">₦0</span>
+                    </div>
+                    <div class="summary-item" id="balanceItem" style="display: none;">
+                        <span>Remaining Balance:</span>
+                        <span id="remainingBalance" class="summary-value">₦0</span>
+                    </div>
+                </div>
+
+                <!-- Pay Button -->
+                <button type="button" class="btn btn-primary btn-large" onclick="initiatePayment()">
+                    Pay Now
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Secure Payment Portal – Powered by DeNexusDewPoint Limited</p>
+    </footer>
+
+    <!-- Flutterwave Script -->
+    <!-- INSERT_YOUR_FLUTTERWAVE_PUBLIC_KEY_HERE: Replace the src URL with your actual Flutterwave public key -->
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

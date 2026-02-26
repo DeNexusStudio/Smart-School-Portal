@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - Smart School Fee Payment Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Smart School Fees</div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="payment.html" class="nav-link">Pay Fees</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="success-page">
+        <div class="success-container">
+            <!-- Success Message -->
+            <div class="success-icon">🎉</div>
+            <h1 class="success-title">Payment Successful!</h1>
+            <p class="success-subtitle">Your payment has been processed successfully.</p>
+
+            <!-- Receipt Details -->
+            <div class="receipt-section">
+                <div class="receipt-header">
+                    <h2>Payment Receipt</h2>
+                </div>
+
+                <div class="receipt-content">
+                    <div class="receipt-item">
+                        <span class="receipt-label">School Name:</span>
+                        <span class="receipt-value">Smart School</span>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="receipt-label">Student Name:</span>
+                        <span class="receipt-value" id="receiptStudentName">-</span>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="receipt-label">Class:</span>
+                        <span class="receipt-value" id="receiptClass">-</span>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="receipt-label">Amount Paid:</span>
+                        <span class="receipt-value" id="receiptAmountPaid">-</span>
+                    </div>
+
+                    <div class="receipt-item" id="balanceReceiptItem" style="display: none;">
+                        <span class="receipt-label">Remaining Balance:</span>
+                        <span class="receipt-value" id="receiptBalance">-</span>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="receipt-label">Transaction Reference:</span>
+                        <span class="receipt-value receipt-ref" id="receiptReference">-</span>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="receipt-label">Payment Date:</span>
+                        <span class="receipt-value" id="receiptDate">-</span>
+                    </div>
+                </div>
+
+                <div class="receipt-footer">
+                    <p>Secure Payment Portal – Powered by DeNexusDewPoint Limited</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="downloadReceipt()">
+                    📥 Download Receipt
+                </button>
+                <button class="btn btn-secondary" onclick="printReceipt()">
+                    🖨️ Print Receipt
+                </button>
+                <button class="btn btn-primary" onclick="backToPortal()">
+                    Back to Payment Portal
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Secure Payment Portal – Powered by DeNexusDewPoint Limited</p>
+    </footer>
+
+    <!-- jsPDF Library -->
+    <!-- INSERT_YOUR_jsPDF_CDN_HERE: Uncomment and ensure you have jsPDF library loaded -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
